@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Altuwaijri//Wedding Invite//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:زواج فهد التويجري
+BEGIN:VEVENT
+UID:fahd-wedding-gathering-20261217@invite
+DTSTAMP:20261212T000000Z
+DTSTART:20261217T143000Z
+DTEND:20261217T173000Z
+SUMMARY:الاجتماع – زواج فهد بن إبراهيم التو
+ يجري
+LOCATION:صندوق التويجري
+DESCRIPTION:الحضور بعد صلاة المغرب\nالموقع: http
+ s://maps.app.goo.gl/5cWqh4cPDNkipw716\nثم التوجه إلى قاعة 
+ القصر الأبيض الساعة 8:30 مساءً\n\nبحضوركم ت
+ كتمل أفراحنا
+URL:https://maps.app.goo.gl/5cWqh4cPDNkipw716
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الاجتماع – زواج فهد بن إبراهيم ال
+ تويجري
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الاجتماع – زواج فهد بن إبراهيم ال
+ تويجري
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
