@@ -1,278 +1,686 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دعوة زواج فهد بن إبراهيم التويجري</title>
-<meta name="description" content="الخميس 1448/07/08هـ – 2026/12/17م · الاجتماع بعد المغرب في صندوق التويجري، والزواج 8:30 مساءً في القصر الأبيض">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e4e0d9">
-
-<!-- معاينة الرابط في واتساب -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="فهد بن إبراهيم التويجري · يشرفني حضورك حفل زواجي">
-<meta property="og:description" content="الخميس 2026/12/17م · بحضوركم تكتمل أفراحنا">
-<meta property="og:image" content="https://dawa.adeeb.sa/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://dawa.adeeb.sa/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-
+<title>سجّل تهنئتك للعريس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <style>
+  /* ============ ألوان مأخوذة من بطاقة الدعوة ============ */
   :root{
-    --bg:#e4e0d9; --card:#f4f1ec; --ink:#5f6262; --ink2:#7d7f7f;
-    --gold:#ac8656; --gold-d:#8f6d43; --dark:#636464; --line:#d4cbbd;
+    --beige:#e4e0d9;      /* خلفية الدعوة */
+    --beige2:#efece6;
+    --white:#fbfaf7;
+    --gray:#5f6261;       /* الرمادي الداكن (الأسماء ومربع التاريخ) */
+    --gray-soft:#8a8c8b;
+    --bronze:#a8865a;     /* البرونزي (الإطار والخط الذهبي) */
+    --bronze-d:#8f7048;
+    --red:#c0483f;
+    --radius:16px;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
-    line-height:1.7; padding:0 16px 40px;
-  }
-  .wrap{max-width:460px;margin:0 auto}
-  img{display:block;max-width:100%;height:auto;margin:0 auto}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--beige);color:var(--gray);font-family:'IBM Plex Sans Arabic',sans-serif;overflow:hidden}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+          padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center}
+  .screen.active{display:flex}
 
-  header{text-align:center;padding:36px 0 8px}
-  header .head{width:78%}
-  header .dawa{width:96px;margin:22px auto 6px}
-  .dua{width:92%;margin:18px auto 4px;opacity:.9}
+  /* خلفية بنقش هندسي خفيف */
+  body{background:
+     radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 60%),
+     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23a8865a' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E"),
+     linear-gradient(#efeae2,#e4ded4)}
+  .bg-deco{display:none}
+  .screen > *{position:relative;z-index:1}
 
-  .card{
-    background:var(--card); border:1px solid var(--line); border-radius:18px;
-    padding:20px 18px; margin:16px 0; text-align:center;
-  }
-  .hosts small{color:var(--gold);font-weight:500;display:block}
-  .hosts b{font-size:1.15rem;color:var(--ink)}
-  .hosts .rh{font-size:.8rem;color:var(--ink2)}
-  .invite{color:var(--gold);margin:6px 0 4px;font-weight:700;font-size:1.15rem}
-  .name{width:88%;margin:6px auto}
-  .bride small{color:var(--gold);display:block;margin-top:6px}
-  .bride b{font-size:1.05rem}
+  /* ============ شاشة البداية ============ */
+  #start{justify-content:space-between;overflow-y:auto;padding-top:max(3vh,env(safe-area-inset-top));padding-bottom:max(2.4vh,env(safe-area-inset-bottom))}
+  .kicker{font-size:clamp(11px,1.5vh,14px);color:var(--bronze);font-weight:500}
+  .families{font-family:'Aref Ruqaa',serif;font-size:clamp(28px,min(5vh,9vw),58px);color:var(--gray);line-height:1.45}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--bronze)}
+  .ornament i{display:block;width:clamp(40px,12vw,90px);height:1px;background:linear-gradient(90deg,transparent,var(--bronze))}
+  .ornament i:last-child{transform:scaleX(-1)}
+  .ornament b{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--bronze)}
 
-  .date{
-    display:inline-block;border:1px solid var(--gold);border-radius:14px;
-    padding:8px 18px;margin-top:14px;font-weight:500
-  }
-  .date .d2{color:var(--gold);font-size:1.05rem}
-  .date bdi{direction:ltr;unicode-bidi:isolate}
+  .arch{position:relative;height:clamp(180px,31vh,440px);aspect-ratio:3/4;margin:1.6vh auto 0}
+  .arch::before,.arch::after{content:"";position:absolute;border-radius:999px 999px 0 0;pointer-events:none}
+  .arch::before{inset:-10px;border:1px solid var(--bronze);border-bottom:none;opacity:.55}
+  .arch::after{inset:-18px;border:1px solid var(--bronze);border-bottom:none;opacity:.25}
+  .arch .groom-photo{position:absolute;inset:0;border-radius:999px 999px 0 0;
+     background:#d8d0c3 50% 26%/165% auto no-repeat;box-shadow:0 18px 40px -18px rgba(60,55,48,.55)}
+  .arch .groom-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;
+     background:linear-gradient(to bottom,transparent 70%,rgba(228,222,212,.55))}
 
-  /* العدّاد */
-  .count{display:flex;justify-content:center;gap:8px;direction:rtl;margin-top:6px}
-  .count div{background:var(--dark);color:#fff;border-radius:12px;min-width:64px;padding:8px 4px}
-  .count b{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
-  .count span{font-size:.75rem;opacity:.85}
-  .count-msg{color:var(--gold);font-weight:700;font-size:1.1rem}
+  .titles{display:flex;flex-direction:column;align-items:center}
+  .lead{font-family:'Aref Ruqaa',serif;color:var(--bronze);font-size:clamp(34px,min(6.6vh,12vw),78px);line-height:1.35;white-space:nowrap}
+  .to{font-size:clamp(11px,1.6vh,15px);color:var(--gray-soft);margin-top:-.2vh}
+  .groom{font-family:'Aref Ruqaa',serif;color:var(--gray);font-size:clamp(22px,min(4.4vh,7vw),50px);line-height:1.5;white-space:nowrap}
+  .date-line{display:flex;align-items:center;gap:12px;color:var(--gray);font-size:clamp(13px,1.9vh,17px);font-weight:500;margin-top:.6vh}
+  .date-line i{display:block;width:26px;height:1px;background:var(--bronze)}
 
-  h2{font-size:1rem;margin:0 0 12px;color:var(--ink);font-weight:700}
-  h2 .ic{color:var(--gold)}
+  .panel{width:min(440px,90vw);background:rgba(251,250,247,.82);border:1px solid rgba(168,134,90,.25);border-radius:22px;
+         padding:clamp(12px,2vh,22px) 18px clamp(10px,1.6vh,18px);box-shadow:0 20px 40px -24px rgba(60,55,48,.45);
+         -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .dua{font-family:'Aref Ruqaa',serif;color:var(--bronze);font-size:clamp(14px,min(2.4vh,4.2vw),24px);white-space:nowrap;line-height:1.6;opacity:.9}
+  .form{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);width:100%}
+  input.name{width:100%;max-width:380px;padding:clamp(8px,1.3vh,12px) 10px;border:none;border-bottom:1.5px solid #d3c9b8;border-radius:0;
+       background:transparent;color:var(--gray);font-family:inherit;font-size:18px;text-align:center;outline:none;transition:border-color .2s}
+  input.name:focus{border-bottom-color:var(--bronze)}
+  input.name::placeholder{color:#a9a39a}
+  #adminPass{border:1.5px solid #d3c9b8;border-radius:999px;background:var(--white);max-width:300px}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:600;border-radius:999px;
+       padding:clamp(12px,1.8vh,16px) 40px;font-size:clamp(18px,2.6vh,22px);transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .btn-bronze{background:var(--bronze);color:#fff;box-shadow:0 8px 24px rgba(168,134,90,.35)}
+  .btn-gray{background:var(--gray);color:#fff}
+  .btn-ghost{background:transparent;color:var(--bronze-d);border:1.5px solid var(--bronze)}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .err{color:var(--red);font-size:14px}.err:empty{display:none}
+  .note{color:var(--gray-soft);font-size:14px}
 
-  /* البرنامج */
-  .step{display:flex;gap:12px;align-items:flex-start;text-align:right;padding:12px 0}
-  .step+.step{border-top:1px dashed var(--line)}
-  .tag{background:var(--dark);color:#fff;border-radius:10px;font-size:.8rem;padding:3px 10px;white-space:nowrap;margin-top:3px}
-  .step .t{flex:1}
-  .step .t b{display:block;font-size:1.05rem}
-  .step .t span{color:var(--ink2);font-size:.9rem}
-  .map{
-    display:inline-flex;align-items:center;gap:6px;margin-top:8px;
-    background:var(--gold);color:#fff;text-decoration:none;border-radius:10px;
-    padding:7px 14px;font-size:.9rem;font-weight:500
-  }
+  /* ============ شاشة الكاميرا ============ */
+  #cam,#review{padding:0;background:#000}
+  #stage,#playback{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  #preview{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+  /* زر بشكل زر كاميرا الجوال */
+  .shutter{width:clamp(70px,10vh,86px);height:clamp(70px,10vh,86px);border-radius:50%;border:4px solid var(--gray);background:var(--white);padding:4px;cursor:pointer;
+           box-shadow:0 10px 24px rgba(192,72,63,.30);transition:transform .15s;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 24px rgba(192,72,63,.30),0 0 0 0 rgba(192,72,63,.25)}50%{box-shadow:0 10px 24px rgba(192,72,63,.30),0 0 0 12px rgba(192,72,63,0)}}
+  .shutter span{display:block;width:100%;height:100%;border-radius:50%;background:var(--red)}
+  .shutter:active{transform:scale(.92)}
+  /* بطاقة الصوت في صفحة العريس */
+  .card .audio-face{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+         background:var(--beige2);padding:14px}
+  .card .audio-face .ic{width:86px;height:86px;border-radius:50%;background:var(--bronze);display:flex;align-items:center;justify-content:center}
+  .card .audio-face .ic svg{width:38px;height:38px;fill:#fff}
+  .card .audio-face .t{font-family:'Aref Ruqaa';color:var(--bronze);font-size:24px}
+  .card .audio-face audio{width:100%}
+  .cam-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+          padding:max(22px,env(safe-area-inset-top)) 22px calc(9vh + env(safe-area-inset-bottom));
+          background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 22%,transparent 68%,rgba(0,0,0,.7))}
+  .cam-top{color:#fff;font-family:'Aref Ruqaa';font-size:clamp(24px,6vw,36px);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .cam-top small{display:block;font-family:'IBM Plex Sans Arabic';font-size:14px;opacity:.85}
+  .timer{font-size:22px;font-weight:600;display:none;align-items:center;gap:8px;color:#fff;margin-bottom:8px}
+  .timer .dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .bar{width:min(520px,82vw);height:5px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin-bottom:18px;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--bronze)}
+  .rec-btn{width:88px;height:88px;border-radius:50%;border:5px solid #fff;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .rec-btn span{width:64px;height:64px;border-radius:50%;background:var(--red);transition:all .2s}
+  .rec-btn.recording span{width:34px;height:34px;border-radius:8px}
+  .hint{color:#fff;margin-top:10px;font-size:16px;opacity:.9}
+  #countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:170px;font-weight:600;color:#fff;
+             text-shadow:0 0 40px rgba(0,0,0,.5);background:rgba(0,0,0,.2)}
+  .close-x{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;width:46px;height:46px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer;z-index:5}
 
-  /* الأزرار */
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-    padding:14px;margin:8px 0;border-radius:14px;text-decoration:none;
-    font-weight:700;font-size:1rem;font-family:inherit;border:1.5px solid var(--gold);
-    background:#fff;color:var(--gold-d);cursor:pointer
-  }
-  .btn.primary{background:var(--gold);color:#fff}
-  .btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
-  .btn small{font-weight:400;opacity:.85}
-  .note{font-size:.8rem;color:var(--ink2);margin:6px 0 0}
-  .group-title{font-size:.85rem;color:var(--ink2);margin:14px 0 2px}
-  .more{background:none;border:0;color:var(--gold-d);font-family:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;margin-top:6px}
-  .hidden{display:none}
+  /* ============ المراجعة ============ */
+  .review-ui{position:absolute;bottom:0;left:0;right:0;padding:24px 20px max(26px,env(safe-area-inset-bottom));
+             background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;justify-content:center}
 
-  .greet p{margin:0 0 6px;color:var(--ink2);font-size:.95rem}
-  footer{text-align:center;margin-top:26px}
-  footer img{width:72%}
+  /* ============ الإرسال والشكر ============ */
+  .spinner{width:64px;height:64px;border:4px solid #d6cfc2;border-top-color:var(--bronze);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:22px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .title-ruqaa{font-family:'Aref Ruqaa',serif;color:var(--bronze);font-size:clamp(44px,12vw,76px);line-height:1.2}
+  .sub{color:var(--gray);font-size:clamp(16px,4.2vw,20px);margin:10px 0 26px;line-height:1.7}
+  .closing{font-family:'Aref Ruqaa',serif;color:var(--bronze);font-size:clamp(26px,7vw,40px);margin-bottom:26px}
+  .pending-badge{position:fixed;bottom:12px;left:12px;background:var(--white);color:var(--bronze-d);border:1px solid var(--bronze);
+                 padding:6px 14px;border-radius:999px;font-size:13px;display:none;z-index:50}
+
+  /* ============ صفحة العريس ============ */
+  #admin{justify-content:flex-start;overflow-y:auto;padding:24px 14px 60px}
+  .admin-head{width:100%;max-width:1100px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .admin-head h2{font-family:'Aref Ruqaa';font-size:32px;color:var(--gray)}
+  .small-btn{background:var(--white);border:1px solid var(--bronze);color:var(--bronze-d);border-radius:10px;padding:8px 12px;font-family:inherit;cursor:pointer;font-size:14px}
+  .small-btn.danger{border-color:#d9a8a3;color:var(--red)}
+  .grid{width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .card{background:var(--white);border:1px solid #d9d2c5;border-radius:var(--radius);overflow:hidden;text-align:right}
+  .card video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;display:block}
+  .card .meta{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card .who{font-weight:600;color:var(--gray)}
+  .card .when{font-size:12px;color:var(--gray-soft)}
+  .card .acts{display:flex;gap:6px}
+  #qrBox{background:#fff;padding:14px;border:1.5px solid var(--bronze)}
+  .qr-wrap{display:none;flex-direction:column;align-items:center;gap:10px;margin-bottom:20px}
+  .login-box{margin-top:12vh;display:flex;flex-direction:column;align-items:center;gap:12px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="bg-deco">فهد</div>
 
-  <header>
-    <img class="head" src="head.png" alt="التويجري والمطوع">
-    <img class="dawa" src="dawa.png" alt="دعوة">
-  </header>
+<!-- ============ 1) شاشة البداية ============ -->
+<section id="start" class="screen active">
+  <div class="titles">
+    <div class="kicker">حفل زواج</div>
+    <div class="families" id="families"></div>
+    <div class="ornament"><i></i><b></b><i></i></div>
+  </div>
 
-  <img class="dua" src="dua.png" alt="بارك الله لهما وبارك عليهما وجمع بينهما في خير">
+  <div class="arch"><div class="groom-photo"></div></div>
 
-  <!-- الدعوة -->
-  <section class="card">
-    <img class="name" src="name.png" alt="فهد بن إبراهيم التويجري">
-    <div class="invite">يشرفني حضورك حفل زواجي</div>
-    <div class="date">
-      وذلك بمشيئة الله مساء <b>يوم الخميس</b><br>
-      <span class="d2"><bdi>1448/07/08</bdi>هـ &nbsp;–&nbsp; <bdi>2026/12/17</bdi>م</span>
+  <div class="titles">
+    <div class="lead">سجّل تهنئتك</div>
+    <div class="to">للعريس</div>
+    <div class="groom" id="groomName"></div>
+    <div class="date-line"><i></i><span id="dateTxt"></span><i></i></div>
+  </div>
+
+  <div class="panel">
+    <div class="form">
+      <input class="name" id="guestName" placeholder="اكتب اسمك (اختياري)" maxlength="40" autocomplete="off">
+      <button class="shutter" onclick="openCamera()" aria-label="ابدأ التسجيل"><span></span></button>
+      <div class="note">اضغط لتسجيل تهنئة مصوّرة · 30 ثانية</div>
+      <div class="err" id="startErr"></div>
     </div>
-  </section>
+  </div>
 
-  <!-- العدّاد -->
-  <section class="card">
-    <h2><span class="ic">⏳</span> باقي على الموعد</h2>
-    <div class="count" id="count">
-      <div><b id="cd-d">-</b><span>يوم</span></div>
-      <div><b id="cd-h">-</b><span>ساعة</span></div>
-      <div><b id="cd-m">-</b><span>دقيقة</span></div>
-      <div><b id="cd-s">-</b><span>ثانية</span></div>
+  <div class="dua">بارك الله لهما وبارك عليهما وجمع بينهما في خير</div>
+</section>
+
+<!-- ============ 2) الكاميرا ============ -->
+<section id="cam" class="screen">
+  <video id="preview" autoplay playsinline muted></video>
+  <canvas id="stage" width="720" height="1280"></canvas>
+  <button class="close-x" onclick="cancelAll()">✕</button>
+  <div class="cam-ui">
+    <div></div>
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="timer" id="timer"><span class="dot"></span><span id="timerTxt">0:30</span></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <button class="rec-btn" id="recBtn" onclick="toggleRec()"><span></span></button>
+      <div class="hint" id="recHint">اضغط للبدء</div>
     </div>
-    <div class="count-msg hidden" id="count-msg"></div>
-  </section>
+  </div>
+  <div id="countdown"></div>
+</section>
 
-  <!-- التقويم -->
-  <section class="card">
-    <h2><span class="ic">🗓️</span> أضف الموعد إلى تقويمك</h2>
-
-    <!-- آيفون / ماك -->
-    <div id="cal-ios">
-      <a class="btn primary" href="wedding.ics"> أضف إلى تقويم الآيفون</a>
-      <p class="note">يُضاف موعد الاجتماع مع تنبيه قبله بيوم وقبله بساعة.</p>
+<!-- ============ 3) المراجعة ============ -->
+<section id="review" class="screen">
+  <video id="playback" playsinline controls></video>
+  <div class="review-ui">
+    <div class="row">
+      <button class="btn btn-bronze" onclick="sendGreeting()">إرسال التهنئة ✓</button>
+      <button class="btn btn-ghost" style="color:#fff;border-color:#fff" onclick="retake()">إعادة التسجيل</button>
     </div>
+  </div>
+</section>
 
-    <!-- أندرويد / قوقل -->
-    <div id="cal-android">
-      <div class="group-title">تقويم Google (أندرويد)</div>
-      <a class="btn primary" id="g1" target="_blank" rel="noopener">أضف موعد الاجتماع <small>(بعد المغرب)</small></a>
-    </div>
+<!-- ============ 4) جارِ الإرسال ============ -->
+<section id="sending" class="screen">
+  <div class="spinner"></div>
+  <div class="title-ruqaa" style="font-size:clamp(32px,8vw,48px)">جارِ إرسال تهنئتك</div>
+  <p class="sub">لحظات من فضلك</p>
+</section>
 
-    <button class="more" id="more-btn" type="button">خيارات أخرى</button>
-    <div id="cal-more" class="hidden">
-      <a class="btn" href="wedding.ics" download="wedding.ics">📥 تحميل ملف التقويم (.ics)</a>
-      <p class="note">يعمل مع Outlook وتقويم سامسونج وأي تقويم آخر.</p>
-    </div>
+<!-- ============ 5) تم ============ -->
+<section id="done" class="screen">
+  <div class="title-ruqaa">شكراً لك</div>
+  <p class="sub" id="doneMsg"></p>
+  <div class="closing">وحضوركم تكتمل أفراحنا</div>
+  <button class="btn btn-ghost" onclick="resetToStart()">تهنئة جديدة</button>
+</section>
 
-    <p class="note" id="wa-note">إذا لم يعمل الزر، افتح الرابط في المتصفح (سفاري أو كروم) من قائمة ⋮ أو ⋯</p>
-  </section>
-
-  <!-- المواقع -->
-  <section class="card">
-    <h2><span class="ic">📍</span> المواقع</h2>
-    <div class="step">
-      <span class="tag">الاجتماع</span>
-      <div class="t">
-        <b>صندوق التويجري</b>
-        <span>الحضور بعد صلاة المغرب</span><br>
-        <a class="map" href="https://maps.app.goo.gl/5cWqh4cPDNkipw716" target="_blank" rel="noopener">🗺️ الموقع على الخريطة</a>
+<!-- ============ صفحة العريس (?admin) ============ -->
+<section id="admin" class="screen">
+  <div class="login-box" id="adminLogin">
+    <div class="title-ruqaa" style="font-size:clamp(38px,10vw,56px)">تهاني العريس</div>
+    <p class="sub" style="margin:0">أدخل الرقم السري</p>
+    <input class="name" id="adminPass" type="password" inputmode="numeric" placeholder="••••">
+    <button class="btn btn-bronze" onclick="adminLogin()">دخول</button>
+    <p class="err" id="adminErr"></p>
+  </div>
+  <div id="adminPanel" style="display:none;width:100%;flex-direction:column;align-items:center">
+    <div class="admin-head">
+      <h2>التهاني (<span id="count">0</span>)</h2>
+      <div class="row">
+        <button class="small-btn" onclick="toggleQR()">📱 الباركود</button>
+        <button class="small-btn" onclick="loadGreetings()">↻ تحديث</button>
+        <button class="small-btn" onclick="downloadAll()">⬇ تحميل الكل</button>
       </div>
     </div>
-    <div class="step">
-      <span class="tag">الزواج</span>
-      <div class="t">
-        <b>قاعة القصر الأبيض</b>
-        <span>التوجه إلى القصر الساعة 8:30 مساءً</span><br>
-        <a class="map" href="https://maps.app.goo.gl/vfnZTNUcLK5f6Naq6" target="_blank" rel="noopener">🗺️ الموقع على الخريطة</a>
-      </div>
+    <div class="qr-wrap" id="qrWrap">
+      <div id="qrBox"></div>
+      <div class="note" id="qrUrl" style="direction:ltr"></div>
     </div>
-  </section>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
 
-  <!-- التهنئة -->
-  <section class="card greet">
-    <h2><span class="ic">🎥</span> سجّل تهنئتك للعريس</h2>
-    <p>شاركنا الفرحة بتهنئة مصوّرة تصل إلى فهد</p>
-    <a class="btn dark" id="greet-btn" target="_blank" rel="noopener">سجّل تهنئتك الآن</a>
-  </section>
-
-  <footer>
-    <img src="close.png" alt="وبحضوركم تكتمل أفراحنا">
-  </footer>
-
-</div>
+<div class="pending-badge" id="pendingBadge"></div>
 
 <script>
-  /* ===== الإعدادات ===== */
-  var GREETING_URL = "https://fahad.adeeb.sa"; // رابط «سجّل تهنئتك للعريس»
-  var EVENT_START  = new Date("2026-12-17T17:30:00+03:00"); // بعد المغرب تقريباً
-  var EVENT_END    = new Date("2026-12-17T23:59:00+03:00");
+/* =========================================================
+   الإعدادات — عدّل هذه القيم فقط
+   ========================================================= */
+const CONFIG = {
+  GROOM_NAME:   'فهد بن إبراهيم التويجري',   // يظهر في شاشة البداية
+  GROOM_SHORT:  'فهد',                        // يظهر في باقي الشاشات
+  FAMILIES:     'التويجري والمطوع',
+  DATE_TEXT:    'الخميس 17 ديسمبر 2026م',
+  SUPABASE_URL: 'https://imgqhbuqgyixxlbgkrfo.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_NyFTZ4mBI1-n4tuUowJ84A_38wMqXhB',
+  BUCKET:       'greetings',
+  MAX_SECONDS:  30,                          // مدة الفيديو
+  VIDEO_BITRATE: 1800000,                    // ~7MB لكل 30 ثانية
+  AUTO_RESET_SECONDS: 8                      // العودة التلقائية لشاشة البداية
+};
+/* ========================================================= */
 
-  var M1 = "https://maps.app.goo.gl/5cWqh4cPDNkipw716";
-  var M2 = "https://maps.app.goo.gl/vfnZTNUcLK5f6Naq6";
+// عرض أي خطأ على الشاشة للتشخيص
+window.addEventListener('error', e => { const el = document.getElementById('startErr'); if (el) el.textContent = 'خطأ: ' + e.message; });
 
-  /* ===== روابط تقويم Google ===== */
-  function gcal(title, start, end, loc, details){
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE"
-      + "&text=" + encodeURIComponent(title)
-      + "&dates=" + start + "/" + end
-      + "&ctz=Asia/Riyadh"
-      + "&location=" + encodeURIComponent(loc)
-      + "&details=" + encodeURIComponent(details);
+// الاتصال بـ Supabase عند الحاجة فقط
+let _sb = null;
+function getSB(){
+  if (_sb) return _sb;
+  if (!window.supabase || !window.supabase.createClient) throw new Error('مكتبة الاتصال لم تُحمّل بعد — تأكد من الإنترنت');
+  _sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+  return _sb;
+}
+const params = new URLSearchParams(location.search);
+const IS_KIOSK = params.has('kiosk');   // للشاشة في المدخل: ?kiosk
+const IS_ADMIN = params.has('admin');   // لصفحة العريس:    ?admin
+
+let stream = null, recorder = null, chunks = [], recordedBlob = null, mimeType = '', recordedKind = 'video';
+let recTimer = null, recStart = 0, isRecording = false, resetTimer = null;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+/* ---------- صورة العريس ---------- */
+const GROOM_IMG = 'groom.jpg';   // ارفع الصورة بهذا الاسم بجانب index.html
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.groom-photo').forEach(el => el.style.backgroundImage = 'url(' + GROOM_IMG + ')');
+
+/* ---------- فلتر الكاميرا (يظهر ويُسجَّل مع الفيديو) ---------- */
+let W = 720, H = 1280;          // تتغير حسب دقة الكاميرا الفعلية
+let overlay = null, overlayKey = '', rafId = null;
+const groomPic = new Image(); groomPic.src = GROOM_IMG;
+
+function fitFont(ctx, text, family, weight, size, maxW){
+  do { ctx.font = `${weight} ${size}px ${family}`; size -= 2; } while (ctx.measureText(text).width > maxW && size > 12);
+}
+function picReady(){ return groomPic.complete && groomPic.naturalWidth > 0; }
+
+async function buildOverlay(){
+  try { await Promise.all([
+    document.fonts.load("40px 'Aref Ruqaa'"), document.fonts.load("bold 40px 'Amiri'"),
+    document.fonts.load("24px 'IBM Plex Sans Arabic'")]); } catch(e){}
+  if (!picReady()) await new Promise(r => { groomPic.onload = r; groomPic.onerror = r; setTimeout(r, 4000); });
+  const key = W + 'x' + H + ':' + picReady();
+  if (overlay && overlayKey === key) return;
+  const k = Math.min(W, H) / 720;            // مقياس التصميم
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.direction = 'rtl';
+
+  // تظليل علوي وسفلي
+  let g = x.createLinearGradient(0,0,0,330*k);
+  g.addColorStop(0,'rgba(20,17,13,.72)'); g.addColorStop(1,'rgba(20,17,13,0)');
+  x.fillStyle = g; x.fillRect(0,0,W,330*k);
+  g = x.createLinearGradient(0,H-170*k,0,H);
+  g.addColorStop(0,'rgba(20,17,13,0)'); g.addColorStop(1,'rgba(20,17,13,.6)');
+  x.fillStyle = g; x.fillRect(0,H-170*k,W,170*k);
+
+
+  // صورة العريس في دائرة (أعلى اليمين)
+  const r = 72*k, cx = W - 56*k - r, cy = 68*k + r;
+  if (picReady()){
+    x.save(); x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2); x.clip();
+    const iw = groomPic.naturalWidth, ih = groomPic.naturalHeight;
+    const s = Math.min(iw, ih)*0.42, sx = iw*0.51 - s/2, sy = ih*0.31 - s/2;
+    x.drawImage(groomPic, sx, sy, s, s, cx-r, cy-r, r*2, r*2);
+    x.restore();
   }
-  document.getElementById("g1").href = gcal(
-    "الاجتماع – زواج فهد بن إبراهيم التويجري",
-    "20261217T143000Z", "20261217T173000Z",
-    "صندوق التويجري",
-    "الحضور بعد صلاة المغرب\nالموقع: " + M1 + "\nثم التوجه إلى قاعة القصر الأبيض الساعة 8:30 مساءً\n\nبحضوركم تكتمل أفراحنا"
-  );
+  x.beginPath(); x.arc(cx,cy,r+4*k,0,Math.PI*2); x.strokeStyle = '#c9a46e'; x.lineWidth = 5*k; x.stroke();
 
-  /* ===== رابط التهنئة ===== */
-  var gb = document.getElementById("greet-btn");
-  gb.href = GREETING_URL;
-  if (!GREETING_URL || GREETING_URL === "#") {
-    gb.removeAttribute("target");
-    gb.addEventListener("click", function(e){ e.preventDefault(); gb.textContent = "قريباً بإذن الله"; });
-  }
+  // النصوص بجانب الصورة
+  const tx = cx - r - 26*k, maxW = tx - 50*k;
+  x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 8*k;
+  x.fillStyle = '#e8cf96'; fitFont(x, 'تهنئة للعريس', "'Aref Ruqaa', serif", 'normal', Math.round(40*k), maxW);
+  x.fillText('تهنئة للعريس', tx, cy - 28*k);
+  x.fillStyle = '#ffffff'; fitFont(x, CONFIG.GROOM_NAME, "'Amiri', serif", 'bold', Math.round(42*k), maxW);
+  x.fillText(CONFIG.GROOM_NAME, tx, cy + 26*k);
+  x.fillStyle = 'rgba(255,255,255,.85)'; fitFont(x, CONFIG.DATE_TEXT, "'IBM Plex Sans Arabic', sans-serif", 'normal', Math.round(24*k), maxW);
+  x.fillText(CONFIG.DATE_TEXT, tx, cy + 68*k);
 
-  /* ===== اكتشاف الجهاز ===== */
-  var ua = navigator.userAgent || "";
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/i.test(ua);
-  var isInApp = /WhatsApp|FBAN|FBAV|Instagram|Snapchat|Twitter|Line\//i.test(ua);
+  // الدعاء أسفل الفيديو
+  x.textAlign = 'center'; x.fillStyle = '#e8cf96';
+  const dua = 'بارك الله لهما وبارك عليهما وجمع بينهما في خير';
+  fitFont(x, dua, "'Aref Ruqaa', serif", 'normal', Math.round(30*k), W-110*k);
+  x.fillText(dua, W/2, H-62*k);
+  overlay = c; overlayKey = key;
+}
+buildOverlay();
 
-  var ios = document.getElementById("cal-ios"),
-      andr = document.getElementById("cal-android"),
-      more = document.getElementById("cal-more");
+// ضبط مقاس اللوحة على دقة الكاميرا الحقيقية (بدون قص أو تكبير)
+async function fitStageToCamera(){
+  const v = $('preview');
+  for (let i = 0; i < 40 && !v.videoWidth; i++) await new Promise(r => setTimeout(r, 50));
+  const vw = v.videoWidth || 720, vh = v.videoHeight || 1280;
+  // اتجاه الفيديو يتبع اتجاه الشاشة، ونقص فقط الزائد بدون تكبير الصورة
+  const target = innerHeight >= innerWidth ? 9/16 : 16/9;
+  let sw = vw, sh = vh;
+  if (vw/vh > target) sw = vh*target; else sh = vw/target;
+  const sc = Math.min(1, 1280 / Math.max(sw, sh));
+  W = Math.round(sw*sc/2)*2; H = Math.round(sh*sc/2)*2;
+  const cv = $('stage'); cv.width = W; cv.height = H;
+  await buildOverlay();
+}
 
-  if (isIOS) {
-    andr.classList.add("hidden");
-    more.appendChild(andr); andr.classList.remove("hidden");
-  } else if (isAndroid) {
-    ios.classList.add("hidden");
-  } else {
-    // كمبيوتر أو جهاز آخر: اعرض الكل
-    more.classList.remove("hidden");
-    document.getElementById("more-btn").classList.add("hidden");
-  }
-  if (!isInApp) document.getElementById("wa-note").classList.add("hidden");
+function startRender(){
+  stopRender();
+  const cv = $('stage'), ctx = cv.getContext('2d'), v = $('preview');
+  const draw = () => {
+    const vw = v.videoWidth, vh = v.videoHeight;
+    if (vw && vh){
+      const sc = Math.max(W/vw, H/vh), dw = vw*sc, dh = vh*sc;
+      ctx.save(); ctx.translate(W,0); ctx.scale(-1,1);   // مرآة مثل كاميرا السيلفي
+      ctx.drawImage(v, (W-dw)/2, (H-dh)/2, dw, dh);
+      ctx.restore();
+    } else { ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H); }
+    if (overlay) ctx.drawImage(overlay, 0, 0, W, H);
+    rafId = requestAnimationFrame(draw);
+  };
+  draw();
+}
+function stopRender(){ if (rafId) cancelAnimationFrame(rafId); rafId = null; }
 
-  document.getElementById("more-btn").addEventListener("click", function(){
-    more.classList.toggle("hidden");
-    if (isAndroid) ios.classList.toggle("hidden");
-  });
+/* ---------- تعبئة النصوص ---------- */
+document.title = 'سجّل تهنئتك للعريس ' + CONFIG.GROOM_SHORT;
+$('families').textContent  = CONFIG.FAMILIES;
+$('groomName').textContent = CONFIG.GROOM_NAME;
+$('dateTxt').textContent   = CONFIG.DATE_TEXT;
+document.querySelector('.bg-deco').textContent = CONFIG.GROOM_SHORT;
+if (IS_ADMIN) show('admin');
 
-  /* ===== العدّاد ===== */
-  function pad(n){ return n < 10 ? "0" + n : "" + n; }
-  function tick(){
-    var now = new Date(), diff = EVENT_START - now;
-    var msg = document.getElementById("count-msg"), box = document.getElementById("count");
-    if (diff <= 0) {
-      box.classList.add("hidden"); msg.classList.remove("hidden");
-      msg.textContent = now < EVENT_END ? "الحفل الآن… حيّاكم الله 🎉" : "ألف مبروك لفهد 🤍 بارك الله لهما وعليهما";
-      return;
+function pickMime(){
+  // نفضّل MP4 بصوت AAC لأنه يشتغل على كل الجوالات بعد التحميل
+  const types = ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4;codecs=avc1,mp4a.40.2',
+                 'video/mp4;codecs="avc3.42E01E,mp4a.40.2"',
+                 // إذا لم يتوفر AAC: WebM أفضل من MP4 بصوت Opus (يشتغل في معرض أندرويد)
+                 'video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+  for (const t of types) if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t;
+  return '';
+}
+
+async function openCamera(){
+  $('startErr').textContent = '';
+  try{
+    if (!stream || !stream.active){
+      stream = await navigator.mediaDevices.getUserMedia({
+        video:{ facingMode:'user', width:{ideal:1920}, height:{ideal:1080}, frameRate:{ideal:30} },
+        audio:{ echoCancellation:true, noiseSuppression:true }
+      });
     }
-    var s = Math.floor(diff / 1000);
-    document.getElementById("cd-d").textContent = Math.floor(s / 86400);
-    document.getElementById("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
-    document.getElementById("cd-m").textContent = pad(Math.floor(s % 3600 / 60));
-    document.getElementById("cd-s").textContent = pad(s % 60);
+    $('preview').srcObject = stream;
+    await $('preview').play().catch(()=>{});
+    await fitStageToCamera();
+    resetRecUI();
+    show('cam');
+    startRender();
+  }catch(e){
+    $('startErr').textContent = 'تعذّر فتح الكاميرا — تأكد من السماح بالكاميرا والمايك من إعدادات المتصفح';
   }
-  tick(); setInterval(tick, 1000);
+}
+
+function resetRecUI(){
+  isRecording = false;
+  $('recBtn').classList.remove('recording');
+  $('recBtn').style.visibility = 'visible';
+  $('recHint').textContent = 'اضغط للبدء';
+  $('timer').style.display = 'none';
+  $('bar').style.display = 'none';
+  $('barFill').style.width = '0';
+}
+
+/* ---------- التسجيل ---------- */
+function toggleRec(){ isRecording ? stopRec() : countdownThenRecord(); }
+
+function countdownThenRecord(){
+  $('recBtn').style.visibility = 'hidden';
+  $('recHint').textContent = 'استعد...';
+  const cd = $('countdown'); let n = 3;
+  cd.style.display = 'flex'; cd.textContent = n;
+  const iv = setInterval(() => {
+    n--;
+    if (n > 0) cd.textContent = n;
+    else { clearInterval(iv); cd.style.display = 'none'; startRec(); }
+  }, 1000);
+}
+
+function startRec(){
+  chunks = []; mimeType = pickMime();
+  const opts = { videoBitsPerSecond: CONFIG.VIDEO_BITRATE, audioBitsPerSecond: 128000 };
+  if (mimeType) opts.mimeType = mimeType;
+  let recStream = stream;
+  const cv = $('stage');
+  try {
+    if (cv.captureStream) recStream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...stream.getAudioTracks()]);
+  } catch(e){ recStream = stream; }   // احتياط: تسجيل بدون فلتر
+  try { recorder = new MediaRecorder(recStream, opts); }
+  catch(e){ recorder = new MediaRecorder(recStream); }
+  mimeType = recorder.mimeType || mimeType || 'video/webm';
+  recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  recorder.onstop = onRecStop;
+  recorder.start(1000);
+  isRecording = true; recStart = Date.now();
+  $('recBtn').style.visibility = 'visible';
+  $('recBtn').classList.add('recording');
+  $('recHint').textContent = 'اضغط للإيقاف';
+  $('timer').style.display = 'flex';
+  $('bar').style.display = 'block';
+  tick();
+  recTimer = setInterval(tick, 200);
+}
+
+function tick(){
+  const el = (Date.now() - recStart) / 1000;
+  const left = Math.max(0, Math.ceil(CONFIG.MAX_SECONDS - el));
+  $('timerTxt').textContent = '0:' + String(left).padStart(2,'0');
+  $('barFill').style.width = Math.min(100, el / CONFIG.MAX_SECONDS * 100) + '%';
+  if (el >= CONFIG.MAX_SECONDS) stopRec();
+}
+
+function stopRec(){
+  if (!isRecording) return;
+  if (Date.now() - recStart < 2000) return; // أقل مدة ثانيتين
+  isRecording = false;
+  clearInterval(recTimer);
+  recorder.stop();
+}
+
+function onRecStop(){
+  recordedKind = 'video';
+  stopRender();
+  recordedBlob = new Blob(chunks, { type: mimeType.split(';')[0] });
+  const pb = $('playback');
+  pb.src = URL.createObjectURL(recordedBlob);
+  show('review');
+  pb.play().catch(()=>{});
+}
+
+function retake(){
+  $('playback').pause();
+  URL.revokeObjectURL($('playback').src);
+  openCamera();
+}
+
+function cancelAll(){
+  if (isRecording){ isRecording = false; clearInterval(recTimer); recorder.onstop = null; recorder.stop(); }
+  resetToStart();
+}
+
+/* ---------- الإرسال ---------- */
+async function sendGreeting(){
+  $('playback').pause();
+  show('sending');
+  const item = {
+    id: (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))),
+    name: $('guestName').value.trim() || null,
+    blob: recordedBlob,
+    type: recordedBlob.type,
+    kind: recordedKind,
+    created: Date.now()
+  };
+  try{
+    await uploadItem(item);
+    $('doneMsg').textContent = 'وصلت تهنئتك للعريس ' + CONFIG.GROOM_SHORT + '، جزاك الله خيراً';
+  }catch(e){
+    await queueAdd(item);
+    $('doneMsg').textContent = 'تم حفظ تهنئتك، وسيتم إرسالها تلقائياً عند توفر الإنترنت';
+    updatePendingBadge();
+  }
+  show('done');
+  if (!IS_KIOSK) stopStream();
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(resetToStart, CONFIG.AUTO_RESET_SECONDS * 1000);
+}
+
+async function uploadItem(item){
+  const isAudio = item.kind === 'audio';
+  const ext = isAudio ? (item.type.includes('mp4') ? 'm4a' : (item.type.includes('ogg') ? 'ogg' : 'webm'))
+                      : (item.type.includes('mp4') ? 'mp4' : 'webm');
+  const path = `${isAudio ? 'audio-' : ''}${item.id}.${ext}`;
+  const up = await getSB().storage.from(CONFIG.BUCKET).upload(path, item.blob, { contentType: item.type, upsert: false });
+  if (up.error && !/exist|duplicate/i.test(up.error.message || '')) throw up.error;
+  const ins = await getSB().from('greetings').insert({ id: item.id, name: item.name, path });
+  if (ins.error && ins.error.code !== '23505') throw ins.error;
+}
+
+function stopStream(){
+  if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+}
+
+function resetToStart(){
+  stopRender();
+  clearTimeout(resetTimer);
+  $('guestName').value = '';
+  recordedBlob = null;
+  if (!IS_KIOSK) stopStream();
+  show('start');
+}
+
+/* ---------- طابور بدون إنترنت (IndexedDB) ---------- */
+function db(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('greetings-queue', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function queueAdd(item){ const d = await db(); return new Promise(r => { const t = d.transaction('q','readwrite'); t.objectStore('q').put(item); t.oncomplete = r; }); }
+async function queueAll(){ const d = await db(); return new Promise(r => { const q = d.transaction('q').objectStore('q').getAll(); q.onsuccess = () => r(q.result || []); }); }
+async function queueDel(id){ const d = await db(); return new Promise(r => { const t = d.transaction('q','readwrite'); t.objectStore('q').delete(id); t.oncomplete = r; }); }
+
+let flushing = false;
+async function flushQueue(){
+  if (flushing || IS_ADMIN) return; flushing = true;
+  try{
+    for (const item of await queueAll()){
+      try { await uploadItem(item); await queueDel(item.id); } catch(e){ break; }
+    }
+  } catch(e){} finally { flushing = false; updatePendingBadge(); }
+}
+async function updatePendingBadge(){
+  if (IS_ADMIN) return;
+  try{
+    const n = (await queueAll()).length;
+    $('pendingBadge').style.display = n ? 'block' : 'none';
+    $('pendingBadge').textContent = `⏳ ${n} بانتظار الإرسال`;
+  }catch(e){}
+}
+window.addEventListener('online', flushQueue);
+setInterval(flushQueue, 20000);
+setTimeout(flushQueue, 3000);
+
+/* ---------- صفحة العريس ---------- */
+let adminPassword = '', greetings = [];
+
+async function adminLogin(){
+  adminPassword = $('adminPass').value.trim();
+  $('adminErr').textContent = '';
+  try{
+    if (!(await checkPass())){ $('adminErr').textContent = 'الرقم السري غير صحيح'; return; }
+    await loadGreetings();
+    $('adminLogin').style.display = 'none';
+    $('adminPanel').style.display = 'flex';
+  }catch(e){ $('adminErr').textContent = 'خطأ في الاتصال: ' + e.message; }
+}
+$('adminPass').addEventListener('keydown', e => { if (e.key === 'Enter') adminLogin(); });
+
+async function checkPass(){
+  const { data, error } = await getSB().rpc('check_pass', { p: adminPassword });
+  if (error) throw error;
+  return data === true;
+}
+
+function publicUrl(path){ return getSB().storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl; }
+
+async function loadGreetings(){
+  const { data, error } = await getSB().rpc('list_greetings', { p: adminPassword });
+  if (error){ alert('خطأ: ' + error.message); return; }
+  greetings = data || [];
+  $('count').textContent = greetings.length;
+  $('grid').innerHTML = greetings.map((g, i) => {
+    const d = new Date(g.created_at);
+    const when = d.toLocaleString('ar-SA-u-ca-gregory', { hour:'numeric', minute:'2-digit', day:'numeric', month:'short' });
+    return `<div class="card">
+      ${isAudioPath(g.path)
+        ? `<div class="audio-face"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></div><div class="t">تهنئة صوتية</div>
+             <audio src="${publicUrl(g.path)}" controls preload="metadata"></audio></div>`
+        : `<video src="${publicUrl(g.path)}#t=0.1" controls playsinline preload="metadata"></video>`}
+      <div class="meta">
+        <div><div class="who">${esc(g.name || 'ضيف')}</div><div class="when">${when}</div></div>
+        <div class="acts">
+          <button class="small-btn" onclick="downloadOne(${i})">⬇</button>
+          <button class="small-btn danger" onclick="deleteOne(${i})">🗑</button>
+        </div>
+      </div></div>`;
+  }).join('') || '<p class="sub">لا توجد تهاني بعد</p>';
+}
+function isAudioPath(p){ return /^audio-/.test(p) || /\.(m4a|ogg)$/.test(p); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function deleteOne(i){
+  const g = greetings[i];
+  if (!confirm('حذف تهنئة «' + (g.name || 'ضيف') + '»؟')) return;
+  const { data, error } = await getSB().rpc('delete_greeting', { p: adminPassword, gid: g.id });
+  if (error || data !== true){ alert('تعذّر الحذف' + (error ? ': ' + error.message : '')); return; }
+  loadGreetings();
+}
+
+async function downloadOne(i){
+  const g = greetings[i];
+  const blob = await (await fetch(publicUrl(g.path))).blob();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${String(i+1).padStart(3,'0')}-${(g.name || 'ضيف').replace(/[^\p{L}\p{N} _-]/gu,'')}.${g.path.split('.').pop()}`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+async function downloadAll(){
+  for (let i = 0; i < greetings.length; i++){ await downloadOne(i); await new Promise(r => setTimeout(r, 700)); }
+}
+
+let qrMade = false;
+function toggleQR(){
+  const w = $('qrWrap');
+  w.style.display = w.style.display === 'flex' ? 'none' : 'flex';
+  if (!qrMade && window.QRCode){
+    const url = location.origin + location.pathname;
+    new QRCode($('qrBox'), { text: url, width: 220, height: 220, colorDark: '#5f6261' });
+    $('qrUrl').textContent = url; qrMade = true;
+  }
+}
 </script>
 </body>
 </html>
