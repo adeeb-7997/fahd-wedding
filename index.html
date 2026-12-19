@@ -702,12 +702,14 @@ async function convertToMp4(blob, srcExt){
   const inName = 'in.' + srcExt, outName = 'out.mp4';
   await f.writeFile(inName, new Uint8Array(await blob.arrayBuffer()));
   ffLog = []; await f.exec(['-hide_banner', '-i', inName]);           // فحص نوع الفيديو
-  const isH264 = ffLog.some(l => /Video:\s*h264/i.test(l));
   const hasAudio = ffLog.some(l => /Audio:/i.test(l));
-  const args = ['-y', '-i', inName];
-  if (isH264) args.push('-c:v', 'copy');                               // سريع: بدون إعادة ترميز
-  else args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23', '-pix_fmt', 'yuv420p');
-  if (hasAudio) args.push('-c:a', 'aac', '-b:a', '128k', '-ac', '2');
+  // إعادة ترميز كاملة بإعدادات قياسية يقبلها واتساب دائماً
+  // (نسخ الفيديو كما هو كان يترك بعض المقاطع بتنسيق غير معتاد)
+  const args = ['-y', '-i', inName,
+    '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=30',
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '26',
+    '-profile:v', 'baseline', '-level', '4.0', '-pix_fmt', 'yuv420p', '-tag:v', 'avc1'];
+  if (hasAudio) args.push('-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-ar', '44100');
   args.push('-movflags', '+faststart', outName);
   const code = await f.exec(args);
   if (code !== 0) throw new Error('فشل التحويل');
@@ -729,7 +731,7 @@ async function downloadOne(i, quiet){
   const raw = await (await fetch(publicUrl(g.path))).blob();
   if (isAudioPath(g.path)){ saveBlob(raw, fileBase(i, g) + '.' + ext); return; }
   try{
-    if (!quiet) setStatus('جارِ تحويل المقطع...');
+    if (!quiet) setStatus('جارِ تحويل المقطع... (قد يأخذ نصف دقيقة)');
     const mp4 = await convertToMp4(raw, ext);
     saveBlob(mp4, fileBase(i, g) + '.mp4');
     if (!quiet) setStatus('');
